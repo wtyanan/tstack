@@ -19,8 +19,8 @@ repo. Sources we have not taken anything from do not belong in this file.
 | `sol-loop` | [t3dotgg/tstack](https://github.com/t3dotgg/tstack) | `skills/sol-loop` | MIT |
 | `unslop` | [cursor/plugins](https://github.com/cursor/plugins) | `pstack/skills/unslop` | MIT |
 
-`tstack-update` is maintained locally in this
-repo and has no upstream entry.
+`tstack-update` and `make-design` are maintained locally in this
+repo and have no upstream entry.
 
 ## Source repositories
 
@@ -70,8 +70,8 @@ Some skills reference others by name:
   verification skill exists yet.
 
 Currently vendored: `babysit-pr`, `council`, `create-verification-skill`,
-`full-send`, `full-stop`, `maintain-verification-skill`, `sol-loop`,
-`tstack-update`, `unslop`.
+`full-send`, `full-stop`, `make-design`, `maintain-verification-skill`,
+`sol-loop`, `tstack-update`, `unslop`.
 Not yet vendored: `file-pr`, `leaving-pr-comments`, `modernize`, `takeover`.
 
 ## Adding a source

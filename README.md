@@ -33,6 +33,7 @@ npx skills add wtyanan/tstack --list
 | `create-verification-skill` | Generates a project-local Claude skill that drives the app like a user and proves behavior. |
 | `full-send` | Takes a change to a merged PR with nobody watching. |
 | `full-stop` | Same as `full-send`, but stops when the PR is ready for me to merge. |
+| `make-design` | Builds a single-file, picture-led visual design doc: palette, type, UX flow storyboard, permission map and every screen mocked. |
 | `maintain-verification-skill` | Audits a project's verification skill against source and the live app, then ships proven fixes. |
 | `sol-loop` | Reviews a change with GPT Sol in a loop until both sides agree. |
 | `tstack-update` | Syncs the vendored skills from their upstream sources. |
@@ -46,7 +47,7 @@ adaptations** in [`SOURCES.md`](SOURCES.md). The main ones:
 - `create-verification-skill` and `maintain-verification-skill` target Claude
   Code's `.claude/skills/` layout instead of Cursor's.
 - `unslop` is provider-neutral and uses standard skill frontmatter.
-- `tstack-update` is maintained here rather than vendored.
+- `tstack-update` and `make-design` are maintained here rather than vendored.
 
 ## Dependencies
 
