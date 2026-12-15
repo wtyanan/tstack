@@ -1,0 +1,121 @@
+<!-- make-design skeleton: copy these patterns into your part files (it also builds as-is: build.py DIR OUT with this as DIR/10-skeleton.html).
+     Every pattern below is what the kit CSS (head.html) and runtime.js expect. -->
+
+<!-- ═════════════ HEADER + TOC (first part after <body>) ═════════════ -->
+<header class="top">
+  <div class="wrap">
+    <div class="muted" style="font:500 13px var(--sans);margin-bottom:14px">APP_NAME for PLATFORM, DESIGN_SYSTEM_NAME</div>
+    <h1>APP_NAME visual design</h1>
+    <p class="lede">One or two sentences on what the app is and how it looks.</p>
+    <div class="meta-row">
+      <span>Source of truth: <code>DESIGN.md</code>, source folder</span>
+      <span>Mockups at DEVICE proportions, default text size</span>
+      <span>Updated DATE</span>
+    </div>
+    <!-- Header strip: 5 to 7 key screens, cloned from their full mockups -->
+    <div class="cover">
+      <a class="st" href="#s-home"><span class="thumb" data-ref="home"></span><span class="lbl">Home</span></a>
+      <a class="st" href="#s-detail"><span class="thumb" data-ref="detail"></span><span class="lbl">Detail</span></a>
+    </div>
+  </div>
+</header>
+<nav class="toc" aria-label="Sections">
+  <div class="wrap">
+    <a href="#principles">Principles</a><a href="#color">Colour</a><a href="#type">Type</a>
+    <a href="#flow">UX flow</a><a href="#permissions">Permissions</a><a href="#home">Home</a>
+    <div class="mode-switch" role="group" aria-label="Mockup appearance">
+      <button type="button" data-mode="light" aria-pressed="true">Light mocks</button>
+      <button type="button" data-mode="dark" aria-pressed="false">Dark mocks</button>
+    </div>
+  </div>
+</nav>
+<main>
+
+<!-- ═════════════ COLOUR (rendered by runtime.js from MAKE_DESIGN.neutrals) ═════════════ -->
+<section class="chapter" id="color"><div class="wrap">
+  <h2>Colour</h2>
+  <p class="intro">One line on how colour is used.</p>
+  <h3>Interface neutrals</h3>
+  <div class="swatch-grid" id="neutral-grid"></div>
+</div></section>
+
+<!-- ═════════════ UX FLOW: storyboard of screen thumbnails ═════════════
+     .track = main path. .track.branch style="--at:N" = branch hanging off step N (0-based) of the main track.
+     Every branch starts with .edge.fork. Two branches can share a row if they don't overlap:
+     put <span class="gap" style="width:calc(K*var(--tw) + K*var(--ew))"></span> between them.
+     Badges on edges: perm (system prompt or picker), pro (paywall), none (system sheet). -->
+<section class="chapter" id="flow"><div class="wrap">
+  <h2>UX flow</h2>
+  <p class="intro">Every journey, screen by screen. Tap a screen to jump to its full mockup. Rows that start lower branch off the screen above them.</p>
+  <div class="flow-key"><span><span class="badge perm">N</span> iOS asks for notifications here</span><span><span class="badge pro">Pro</span> paywall can open</span></div>
+
+  <div class="journey"><h3>1. First launch</h3><p class="jl">One line on the journey.</p><div class="board">
+    <div class="track">
+      <a class="st" href="#s-welcome"><span class="thumb" data-ref="welcome"></span><span class="lbl">Welcome</span></a>
+      <div class="edge"><span class="act">Get started</span><i class="ln"></i><span class="tags"></span></div>
+      <a class="st" href="#s-home"><span class="thumb" data-ref="home"></span><span class="lbl">Home</span><span class="sub">Optional note</span></a>
+    </div>
+    <div class="track branch" style="--at:0">
+      <div class="edge fork"><span class="act">Skip</span><i class="ln"></i><span class="tags"><span class="badge perm">N</span></span></div>
+      <a class="st" href="#s-empty"><span class="thumb" data-ref="empty"></span><span class="lbl">Empty state</span></a>
+    </div>
+  </div></div>
+
+  <!-- Entry points from outside (notifications, widgets, links): use .board.multi so short tracks wrap side by side.
+       A source that is not an app screen is drawn inline: <span class="st src"><span class="thumb"><div class="phone">…lock screen…</div></span><span class="lbl">Notification</span></span> -->
+
+  <details class="ref"><summary>Navigation rules</summary>
+    <div class="tablewrap"><table class="spec"><tr><th>Pattern</th><th>Used for</th></tr><tr><td>Push</td><td>…</td></tr></table></div>
+  </details>
+</div></section>
+
+<!-- ═════════════ PERMISSIONS: one picture card per permission ═════════════ -->
+<section class="chapter" id="permissions"><div class="wrap">
+  <h2>Permissions</h2>
+  <p class="intro">Which permissions the app asks for, and which it never does.</p>
+  <div class="pgrid">
+    <div class="pcard wide"><div class="ph"><span class="badge perm">N</span><b>Notifications</b><span class="verdict yes">System alert, once</span></div>
+      <div class="pthumbs">
+        <a class="st sm" href="#s-onboarding-reminders"><span class="thumb" data-ref="onboarding-reminders"></span><span class="lbl">Onboarding</span></a>
+      </div>
+      <p class="pd">What happens when it is declined, in one line.</p></div>
+    <div class="pcard"><div class="ph"><span class="badge perm">P</span><b>Photos</b><span class="verdict">No alert, system picker</span></div>
+      <div class="pthumbs"></div><p class="pd">…</p></div>
+  </div>
+  <details class="ref"><summary>Reference: every request, with source lines and usage strings</summary>
+    <div class="tablewrap"><table class="spec"><tr><th>Permission</th><th>System alert?</th><th>When</th><th>Usage string</th><th>If declined</th></tr></table></div>
+  </details>
+  <div class="callout perm"><b>Never asked for:</b> Camera, Location, …</div>
+  <h3>Every permission moment, drawn</h3>
+  <div class="screens"><!-- full figures, ids s-perm-… --></div>
+</div></section>
+
+<!-- ═════════════ A SCREEN CHAPTER: full annotated mockups ═════════════
+     Each figure gets a unique id="s-<key>"; thumbnails anywhere reference it with data-ref="<key>".
+     Pins: <span class="pin" style="top:..;right:-8px">1</span> inside .phone, after .scr; explained in an <ol> in the caption.
+     .pin.p = a permission pin (blue). -->
+<section class="chapter" id="home"><div class="wrap">
+  <h2>Home</h2>
+  <p class="intro">One line.</p>
+  <div class="screens">
+    <figure class="screen" id="s-home">
+      <div class="phone"><div class="scr">
+        <div class="body">
+          <div class="large-title">Home</div>
+          <div class="row"><span class="grow">A row</span></div>
+          <div class="btn-primary" style="margin-top:22px">The one filled action</div>
+        </div>
+        <div class="tabbar glass" data-tab="home"></div>
+      </div><span class="pin" style="top:60px;right:-8px">1</span></div>
+      <figcaption><span class="step">Step 1, Home</span><b>Home</b>Short description.
+        <ol><li><b>Large title</b> scrolls into the nav bar.</li></ol></figcaption>
+    </figure>
+  </div>
+</div></section>
+
+</main>
+<footer style="padding:40px 0 64px"><div class="wrap muted" style="font-size:13px">Generated from DESIGN.md and the source. When this page and DESIGN.md disagree, DESIGN.md wins.</div></footer>
+<script>
+window.MAKE_DESIGN={tabs:[["home","Home","i-people"],["settings","Settings","i-gear"]]};
+</script>
+<!-- scripts/build.py adds <body> before the first part, then inlines kit/runtime.js and closes </body></html>. -->
