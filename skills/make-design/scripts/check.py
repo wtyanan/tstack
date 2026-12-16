@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """Sanity checks for a make-design doc.
-Usage: check.py FILE [--allow-middot] [--no-onboarding] [--redesign]
+Usage: check.py FILE [--allow-middot] [--no-onboarding] [--new]
 Fails (exit 1) on: more than one <body>, unbalanced tags, missing sprite
 symbols, dead #anchors, thumbnails whose mockup id is missing, duplicate ids,
 emoji, middle dots (unless allowed), and a missing onboarding chapter: a
 <section id="onboarding"> with at least one mockup, linked from the TOC and
 shown in the UX flow. Pass --no-onboarding only when the app truly has no
-first-run experience, and say so in the doc. With --redesign it also needs a
+first-run experience, and say so in the doc. With --new (alias --redesign) it also needs a
 <section id="directions"> holding at least three <article class="direction">,
 each with a mockup, and exactly one marked "chosen"."""
 import collections, html.parser, re, sys
@@ -46,7 +46,7 @@ if "--no-onboarding" not in sys.argv:
         flow = re.search(r'<section\b[^>]*\bid="flow"[^>]*>(.*?)</section>', s, flags=re.S)
         if flow and keys and not any(f'data-ref="{k}"' in flow.group(1) for k in keys):
             problems.append("UX flow shows no onboarding screen: start the first journey at first launch")
-if "--redesign" in sys.argv:
+if "--new" in sys.argv or "--redesign" in sys.argv:
     m = re.search(r'<section\b[^>]*\bid="directions"[^>]*>(.*?)</section>', s, flags=re.S)
     if not m:
         problems.append('redesign: no directions chapter: add <section class="chapter" id="directions">')

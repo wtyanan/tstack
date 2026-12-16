@@ -1,6 +1,6 @@
 ---
 name: make-design
-description: Build a single-file, picture-led visual design doc for an app. It holds the palette, type, a UX flow storyboard of real screen thumbnails, every permission request annotated, and an annotated mockup of every screen. It can also redesign the app so it stops looking AI-generated, starting from a concept, comparing three directions, then rendering and critiquing the result. Use when the user says "make design" or "/make-design", or asks for a visual design doc, design spec, UI mockups of all screens, a UX flow or walkthrough, a permission map, a redesign, or a new look that doesn't read as AI slop.
+description: Build a single-file, picture-led visual design doc for an app. It holds the palette, type, a UX flow storyboard of real screen thumbnails, every permission request annotated, and an annotated mockup of every screen. It can also redesign the app so it stops looking AI-generated, starting from a concept, comparing three directions, then rendering and critiquing the result. Use when the user says "make design" or "/make-design" (add `--new` to design or redesign the app rather than document it), or asks for a visual design doc, design spec, UI mockups of all screens, a UX flow or walkthrough, a permission map, a redesign, or a new look that doesn't read as AI slop.
 ---
 
 # Make design
@@ -14,7 +14,7 @@ The kit in this skill does the heavy lifting: phone frames, status bars, a flow 
 Pick one before you start, and say which in your first update:
 
 - **Document** (default): show the app as it is built. The doc must match the code.
-- **Redesign**: the user asks for a redesign, a new look, or an app that "doesn't look like AI made it", or the project has no design system and asks you to design one. You still use the app's real screens, copy and features. You change how they look, never what they do.
+- **Redesign** (`--new`): design the app's look, or redesign it. Use this mode when the arguments include `--new` (as in `/make-design --new`), or without the flag when the user asks for a redesign, a new look, or an app that "doesn't look like AI made it", or the project has no design system and asks you to design one. You still use the app's real screens, copy and features. You change how they look, never what they do.
 
 Both modes run the slop critique in step 6. In document mode its findings go in the report, not into the mockups, because the doc has to match the code.
 
@@ -138,6 +138,8 @@ Write the doc as numbered part files in a scratch folder, never as one giant wri
 python3 SKILL_DIR/scripts/build.py PARTS_DIR docs/visual-design.html
 ```
 
+In redesign mode, add `--new` at the end.
+
 `build.py` adds `<body>`, inlines `runtime.js`, closes the document and runs `scripts/check.py`. The check fails on:
 - unbalanced tags
 - more than one `<body>`
@@ -148,7 +150,7 @@ python3 SKILL_DIR/scripts/build.py PARTS_DIR docs/visual-design.html
 - emoji
 - middle dots (pass `--allow-middot` if the project allows them)
 - a missing onboarding chapter, a TOC without `#onboarding`, or a UX flow that shows no onboarding mockup (pass `--no-onboarding` to skip)
-- with `--redesign`: no `#directions` chapter, fewer than three directions, a direction without mockups, or not exactly one `chosen`
+- with `--new` (or its alias `--redesign`): no `#directions` chapter, fewer than three directions, a direction without mockups, or not exactly one `chosen`
 
 Extra flags after the output path go to `check.py`.
 

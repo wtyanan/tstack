@@ -10,7 +10,7 @@ PARTS_DIR holds numbered HTML fragments, assembled in name order:
                   window.MAKE_DESIGN config <script>. No <body>, no runtime.
 The script adds <body>, inlines kit/runtime.js and closes the document,
 then runs check.py on the result. Extra arguments (--allow-middot,
---no-onboarding, --redesign) are passed to check.py.
+--no-onboarding, --new) are passed to check.py.
 """
 import pathlib, subprocess, sys
 
