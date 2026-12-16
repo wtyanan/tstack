@@ -1,8 +1,14 @@
 #!/usr/bin/env python3
-"""Sanity checks for a make-design doc. Usage: check.py FILE [--allow-middot]
+"""Sanity checks for a make-design doc.
+Usage: check.py FILE [--allow-middot] [--no-onboarding] [--new]
 Fails (exit 1) on: more than one <body>, unbalanced tags, missing sprite
 symbols, dead #anchors, thumbnails whose mockup id is missing, duplicate ids,
-emoji, and middle dots (unless allowed)."""
+emoji, middle dots (unless allowed), and a missing onboarding chapter: a
+<section id="onboarding"> with at least one mockup, linked from the TOC and
+shown in the UX flow. Pass --no-onboarding only when the app truly has no
+first-run experience, and say so in the doc. With --new (alias --redesign) it also needs a
+<section id="directions"> holding at least three <article class="direction">,
+each with a mockup, and exactly one marked "chosen"."""
 import collections, html.parser, re, sys
 
 path = sys.argv[1]
@@ -27,6 +33,32 @@ if miss:
 dead = sorted({a for a in re.findall(r'href="#([\w-]+)"', s) if a not in ids})
 if dead:
     problems.append("dead anchors: " + ", ".join(dead))
+if "--no-onboarding" not in sys.argv:
+    m = re.search(r'<section\b[^>]*\bid="onboarding"[^>]*>(.*?)</section>', s, flags=re.S)
+    if not m:
+        problems.append('no onboarding chapter: add <section class="chapter" id="onboarding"> (or pass --no-onboarding)')
+    else:
+        keys = re.findall(r'<figure class="screen" id="s-([\w-]+)"', m.group(1))
+        if not keys:
+            problems.append("onboarding chapter has no mockups")
+        if 'href="#onboarding"' not in s:
+            problems.append("onboarding chapter is not linked from the TOC")
+        flow = re.search(r'<section\b[^>]*\bid="flow"[^>]*>(.*?)</section>', s, flags=re.S)
+        if flow and keys and not any(f'data-ref="{k}"' in flow.group(1) for k in keys):
+            problems.append("UX flow shows no onboarding screen: start the first journey at first launch")
+if "--new" in sys.argv or "--redesign" in sys.argv:
+    m = re.search(r'<section\b[^>]*\bid="directions"[^>]*>(.*?)</section>', s, flags=re.S)
+    if not m:
+        problems.append('redesign: no directions chapter: add <section class="chapter" id="directions">')
+    else:
+        arts = re.findall(r'<article class="(direction(?: chosen)?)"[^>]*>(.*?)</article>', m.group(1), flags=re.S)
+        if len(arts) < 3:
+            problems.append(f"redesign: {len(arts)} directions, need at least three")
+        if any('<figure class="screen"' not in body for _, body in arts):
+            problems.append("redesign: a direction has no mockups")
+        chosen = sum(cls.endswith("chosen") for cls, _ in arts)
+        if chosen != 1:
+            problems.append(f'redesign: {chosen} directions marked "chosen", need exactly one')
 refs = sorted({r for r in re.findall(r'data-ref="([\w-]+)"', s) if "s-" + r not in ids})
 if refs:
     problems.append("thumbnails without a mockup #s-<ref>: " + ", ".join(refs))

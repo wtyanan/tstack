@@ -9,7 +9,8 @@ PARTS_DIR holds numbered HTML fragments, assembled in name order:
   10-*.html ...   header + toc, then chapters, then footer and the
                   window.MAKE_DESIGN config <script>. No <body>, no runtime.
 The script adds <body>, inlines kit/runtime.js and closes the document,
-then runs check.py on the result.
+then runs check.py on the result. Extra arguments (--allow-middot,
+--no-onboarding, --new) are passed to check.py.
 """
 import pathlib, subprocess, sys
 
@@ -26,4 +27,4 @@ doc += ["<script>\n", (kit / "runtime.js").read_text(), "</script>\n</body>\n</h
 out.parent.mkdir(parents=True, exist_ok=True)
 out.write_text("".join(doc))
 print(f"wrote {out} ({out.stat().st_size // 1024} KB) from {len(body)} parts", flush=True)
-sys.exit(subprocess.call([sys.executable, str(pathlib.Path(__file__).with_name("check.py")), str(out)]))
+sys.exit(subprocess.call([sys.executable, str(pathlib.Path(__file__).with_name("check.py")), str(out)] + sys.argv[3:]))

@@ -31,6 +31,29 @@
 </nav>
 <main>
 
+<!-- ═════════════ DIRECTIONS (redesign mode only; check with --new) ═════════════
+     Three different concepts, the same three screens in each, keys prefixed per direction.
+     Phone tokens are scoped to .phone, so give each direction its palette with a rule like
+     #dir-b .phone{--brand:#...;--canvas:#...} in a <style> in this part. Exactly one is "chosen". -->
+<section class="chapter" id="directions"><div class="wrap">
+  <h2>Directions</h2>
+  <p class="intro">Three concepts tried on the same screens before committing to one.</p>
+  <article class="direction chosen" id="dir-a">
+    <div class="dir-head"><h3>A. CONCEPT_NAME</h3><span class="verdict">Chosen</span></div>
+    <p class="concept">One sentence: the concept, and what it gives type, layout, colour, illustration and motion.</p>
+    <div class="screens">
+      <figure class="screen" id="s-dir-a-home"><div class="phone"><div class="scr"><!-- screen --></div></div>
+        <figcaption><span class="step">Direction A</span><b>Home</b>One line on what the concept does here.</figcaption></figure>
+    </div>
+  </article>
+  <article class="direction" id="dir-b">
+    <div class="dir-head"><h3>B. CONCEPT_NAME</h3><span class="verdict">Not taken: one line on why</span></div>
+    <p class="concept">One sentence.</p>
+    <div class="screens"><!-- same three screens, ids s-dir-b-... --></div>
+  </article>
+  <!-- dir-c follows the same pattern -->
+</div></section>
+
 <!-- ═════════════ COLOUR (rendered by runtime.js from MAKE_DESIGN.neutrals) ═════════════ -->
 <section class="chapter" id="color"><div class="wrap">
   <h2>Colour</h2>
